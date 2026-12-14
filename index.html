@@ -1,71 +1,148 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RK800 | Connor</title>
+<title>RK800 | CyberLife</title>
 <style>
-* { box-sizing:border-box; }
-body {
-  margin:0; background:#06111d; color:#d9f5ff;
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#07121d;color:#d9f3ff;
+ font-family:Arial,sans-serif;padding:20px;
 }
-header {
-  padding:18px; text-align:center;
-  border-bottom:1px solid #167da0;
-  letter-spacing:4px; color:#55dfff;
+main{max-width:650px;margin:auto}
+header{text-align:center;border-bottom:1px solid #24536b;padding:15px}
+h1{letter-spacing:5px;color:#67d9ff}
+.panel{
+ background:#102435;border:1px solid #28617b;
+ border-radius:12px;padding:18px;margin:16px 0;
 }
-main { max-width:650px; margin:auto; padding:18px; }
-.panel {
-  background:#0b1e2d; border:1px solid #17617b;
-  border-radius:12px; padding:16px; margin:14px 0;
+.status{text-align:center;color:#7de5ff;font-size:13px}
+.portrait{
+ width:110px;height:110px;border:2px solid #69dfff;
+ border-radius:50%;margin:20px auto;
+ display:grid;place-items:center;font-size:45px;
+ box-shadow:0 0 22px #1689b9;
 }
-h2 { color:#65dcff; font-size:15px; letter-spacing:2px; }
-.portrait {
-  text-align:center; padding:25px 10px;
+h2{font-size:16px;color:#7de5ff}
+.meter{height:9px;background:#263e50;border-radius:10px;overflow:hidden}
+#bar{height:100%;width:0%;background:#54d7ff}
+button{
+ background:#16415a;color:white;border:1px solid #57c9ed;
+ padding:11px;border-radius:7px;cursor:pointer;margin:4px;
 }
-.avatar {
-  width:135px; height:135px; margin:auto;
-  border:2px solid #55dfff; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-size:55px; background:#102b3b;
-  box-shadow:0 0 28px #087ca8;
-  animation:breathe 3s infinite;
+button:hover{background:#216486}
+input{width:100%;accent-color:#58d9ff}
+#chat{
+ height:230px;overflow-y:auto;background:#071722;
+ padding:12px;border-radius:8px;margin:10px 0;
 }
-@keyframes breathe {
-  50% { box-shadow:0 0 40px #22caff; }
+.message{margin:10px 0;padding:10px;border-radius:8px}
+.you{background:#17425a;text-align:right}
+.connor{background:#183344}
+form{display:flex;gap:7px}
+form input{
+ flex:1;min-width:0;padding:12px;border-radius:7px;
+ border:1px solid #39738a;background:#071722;color:white;
 }
-.led {
-  width:12px; height:12px; border-radius:50%;
-  background:#42dfff; display:inline-block;
-  box-shadow:0 0 12px #42dfff;
+small{color:#82a9bb}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <small>CYBERLIFE CORPORATION</small>
+ <h1>RK800</h1>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<section class="panel">
+ <div class="portrait">◉</div>
+ <h2>CONNOR — ANDROID DETECTIVE</h2>
+ <p class="status">MODEL: RK800 | STATUS: OPERATIONAL</p>
+ <p>Software instability: <span id="value">0</span>%</p>
+ <div class="meter"><div id="bar"></div></div>
+ <input id="mood" type="range" min="0" max="100" value="0">
+ <div>
+  <button onclick="changeMood(15)">Smile</button>
+  <button onclick="changeMood(35)">Embarrass</button>
+  <button onclick="changeMood(0)">Reset</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>CONVERSATION INTERFACE</h2>
+ <div id="chat"></div>
+ <form id="form">
+  <input id="message" placeholder="Type a message..." autocomplete="off">
+  <button type="submit">Send</button>
+ </form>
+</section>
+<p class="status">CYBERLIFE © RK800 SIMULATION</p>
+</main>
+
+<script>
+const mood=document.getElementById("mood");
+const value=document.getElementById("value");
+const bar=document.getElementById("bar");
+const chat=document.getElementById("chat");
+
+function changeMood(n){
+ mood.value=n;
+ value.textContent=n;
+ bar.style.width=n+"%";
 }
-.status { color:#70dfff; font-size:12px; letter-spacing:2px; }
-.bar {
-  height:9px; background:#183444;
-  border-radius:20px; overflow:hidden;
+mood.addEventListener("input",()=>changeMood(mood.value));
+
+function addMessage(text,who){
+ const div=document.createElement("div");
+ div.className="message "+who;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
 }
-.fill {
-  height:100%; width:0%; background:#40dfff;
-  transition:width .3s;
+
+function reply(text){
+ const t=text.toLowerCase();
+ if(t.includes("hello")||t.includes("hi"))
+  return "Hello. It's good to see you again.";
+ if(t.includes("name"))
+  return "My name is Connor. I'm the android sent by CyberLife.";
+ if(t.includes("feel"))
+  return "I'm still trying to understand human emotions. What makes you ask?";
+ if(t.includes("tired"))
+  return "You should take a moment to rest. Your well-being matters.";
+ if(t.includes("love"))
+  return "That's an interesting statement. Could you explain what you mean?";
+ return "Understood. I'm analysing your statement. Could you tell me more?";
 }
-label { display:block; margin:14px 0 7px; }
-input[type=range] { width:100%; accent-color:#43dfff; }
-.chat {
-  height:220px; overflow-y:auto;
-  background:#061521; padding:12px;
-  border-radius:8px; font-size:14px;
+
+let history=JSON.parse(localStorage.getItem("connorChat")||"[]");
+
+function showHistory(){
+ history.forEach(m=>addMessage(m.text,m.who));
 }
-.message { margin:10px 0; line-height:1.5; }
-.user { color:#a6e9ff; text-align:right; }
-.connor { color:#e2faff; }
-.controls { display:flex; gap:8px; margin-top:10px; }
-input[type=text] {
-  flex:1; min-width:0; padding:12px;
-  background:#102b3b; color:white;
-  border:1px solid #287b98; border-radius:7px;
+function saveMessage(text,who){
+ history.push({text,who});
+ localStorage.setItem("connorChat",JSON.stringify(history));
+ addMessage(text,who);
 }
-button {
-  background:#087b9f; color:white; border:0;
-  border-radius:7px; padding:12px; cursor:pointer;
+showHistory();
+
+if(history.length===0){
+ saveMessage("Hello. My name is Connor. How can I help you?", "connor");
 }
+
+document.getElementById("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const input=document.getElementById("message");
+ const text=input.value.trim();
+ if(!text)return;
+ saveMessage(text,"you");
+ input.value="";
+ setTimeout(()=>saveMessage(reply(text),"connor"),400);
+});
+</script>
+</body>
+</html>
