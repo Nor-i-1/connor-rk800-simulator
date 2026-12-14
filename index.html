@@ -1,1 +1,71 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK800 | Connor</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0; background:#06111d; color:#d9f5ff;
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:18px; text-align:center;
+  border-bottom:1px solid #167da0;
+  letter-spacing:4px; color:#55dfff;
+}
+main { max-width:650px; margin:auto; padding:18px; }
+.panel {
+  background:#0b1e2d; border:1px solid #17617b;
+  border-radius:12px; padding:16px; margin:14px 0;
+}
+h2 { color:#65dcff; font-size:15px; letter-spacing:2px; }
+.portrait {
+  text-align:center; padding:25px 10px;
+}
+.avatar {
+  width:135px; height:135px; margin:auto;
+  border:2px solid #55dfff; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:55px; background:#102b3b;
+  box-shadow:0 0 28px #087ca8;
+  animation:breathe 3s infinite;
+}
+@keyframes breathe {
+  50% { box-shadow:0 0 40px #22caff; }
+}
+.led {
+  width:12px; height:12px; border-radius:50%;
+  background:#42dfff; display:inline-block;
+  box-shadow:0 0 12px #42dfff;
+}
+.status { color:#70dfff; font-size:12px; letter-spacing:2px; }
+.bar {
+  height:9px; background:#183444;
+  border-radius:20px; overflow:hidden;
+}
+.fill {
+  height:100%; width:0%; background:#40dfff;
+  transition:width .3s;
+}
+label { display:block; margin:14px 0 7px; }
+input[type=range] { width:100%; accent-color:#43dfff; }
+.chat {
+  height:220px; overflow-y:auto;
+  background:#061521; padding:12px;
+  border-radius:8px; font-size:14px;
+}
+.message { margin:10px 0; line-height:1.5; }
+.user { color:#a6e9ff; text-align:right; }
+.connor { color:#e2faff; }
+.controls { display:flex; gap:8px; margin-top:10px; }
+input[type=text] {
+  flex:1; min-width:0; padding:12px;
+  background:#102b3b; color:white;
+  border:1px solid #287b98; border-radius:7px;
+}
+button {
+  background:#087b9f; color:white; border:0;
+  border-radius:7px; padding:12px; cursor:pointer;
+}
