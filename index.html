@@ -1,56 +1,132 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RK800 | CyberLife</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#07121d;color:#d9f3ff;
- font-family:Arial,sans-serif;padding:20px;
+ margin:0;
+ background:#07121d;
+ color:#d9f3ff;
+ font-family:Arial,sans-serif;
+ padding:20px;
 }
+
 main{max-width:650px;margin:auto}
-header{text-align:center;border-bottom:1px solid #24536b;padding:15px}
-h1{letter-spacing:5px;color:#67d9ff}
-.panel{
- background:#102435;border:1px solid #28617b;
- border-radius:12px;padding:18px;margin:16px 0;
+
+header{
+ text-align:center;
+ border-bottom:1px solid #24536b;
+ padding:15px;
 }
-.status{text-align:center;color:#7de5ff;font-size:13px}
+
+h1{letter-spacing:5px;color:#67d9ff}
+
+.panel{
+ background:#102435;
+ border:1px solid #28617b;
+ border-radius:12px;
+ padding:18px;
+ margin:16px 0;
+}
+
+.status{
+ text-align:center;
+ color:#7de5ff;
+ font-size:13px;
+}
+
 .portrait{
- width:110px;height:110px;border:2px solid #69dfff;
- border-radius:50%;margin:20px auto;
- display:grid;place-items:center;font-size:45px;
+ width:110px;
+ height:110px;
+ border:2px solid #69dfff;
+ border-radius:50%;
+ margin:20px auto;
+ display:grid;
+ place-items:center;
+ font-size:45px;
  box-shadow:0 0 22px #1689b9;
 }
+
 h2{font-size:16px;color:#7de5ff}
-.meter{height:9px;background:#263e50;border-radius:10px;overflow:hidden}
-#bar{height:100%;width:0%;background:#54d7ff}
+
+.meter{
+ height:9px;
+ background:#263e50;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+#bar{
+ height:100%;
+ width:0%;
+ background:#54d7ff;
+}
+
 button{
- background:#16415a;color:white;border:1px solid #57c9ed;
- padding:11px;border-radius:7px;cursor:pointer;margin:4px;
+ background:#16415a;
+ color:white;
+ border:1px solid #57c9ed;
+ padding:11px;
+ border-radius:7px;
+ cursor:pointer;
+ margin:4px;
 }
+
 button:hover{background:#216486}
+button:disabled{opacity:.5;cursor:wait}
+
 input{width:100%;accent-color:#58d9ff}
+
 #chat{
- height:230px;overflow-y:auto;background:#071722;
- padding:12px;border-radius:8px;margin:10px 0;
+ height:280px;
+ overflow-y:auto;
+ background:#071722;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
 }
-.message{margin:10px 0;padding:10px;border-radius:8px}
+
+.message{
+ margin:10px 0;
+ padding:10px;
+ border-radius:8px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
 .you{background:#17425a;text-align:right}
 .connor{background:#183344}
+
 form{display:flex;gap:7px}
+
 form input{
- flex:1;min-width:0;padding:12px;border-radius:7px;
- border:1px solid #39738a;background:#071722;color:white;
+ flex:1;
+ min-width:0;
+ padding:12px;
+ border-radius:7px;
+ border:1px solid #39738a;
+ background:#071722;
+ color:white;
 }
+
 small{color:#82a9bb}
+
+#connection{
+ color:#82a9bb;
+ font-size:12px;
+ text-align:center;
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
  <small>CYBERLIFE CORPORATION</small>
  <h1>RK800</h1>
@@ -58,91 +134,249 @@ small{color:#82a9bb}
 </header>
 
 <section class="panel">
+
  <div class="portrait">◉</div>
+
  <h2>CONNOR — ANDROID DETECTIVE</h2>
- <p class="status">MODEL: RK800 | STATUS: OPERATIONAL</p>
- <p>Software instability: <span id="value">0</span>%</p>
- <div class="meter"><div id="bar"></div></div>
- <input id="mood" type="range" min="0" max="100" value="0">
+
+ <p class="status">
+ MODEL: RK800 | STATUS: OPERATIONAL
+ </p>
+
+ <p>
+ Software instability:
+ <span id="value">0</span>%
+ </p>
+
+ <div class="meter">
+  <div id="bar"></div>
+ </div>
+
+ <input
+  id="mood"
+  type="range"
+  min="0"
+  max="100"
+  value="0"
+ >
+
  <div>
   <button onclick="changeMood(15)">Smile</button>
   <button onclick="changeMood(35)">Embarrass</button>
   <button onclick="changeMood(0)">Reset</button>
  </div>
+
 </section>
 
 <section class="panel">
+
  <h2>CONVERSATION INTERFACE</h2>
+
  <div id="chat"></div>
+
+ <p id="connection">Connecting to CyberLife...</p>
+
  <form id="form">
-  <input id="message" placeholder="Type a message..." autocomplete="off">
-  <button type="submit">Send</button>
+  <input
+   id="message"
+   placeholder="Type a message..."
+   autocomplete="off"
+   required
+  >
+  <button id="send" type="submit">Send</button>
  </form>
+
 </section>
-<p class="status">CYBERLIFE © RK800 SIMULATION</p>
+
+<p class="status">
+ CYBERLIFE © RK800 SIMULATION
+</p>
+
 </main>
 
 <script>
-const mood=document.getElementById("mood");
-const value=document.getElementById("value");
-const bar=document.getElementById("bar");
-const chat=document.getElementById("chat");
+
+// CLOUDFLARE CONNECTION
+
+const WORKER_URL =
+"https://noisy-bush-3180.nahdatulariqah3.workers.dev";
+
+const mood = document.getElementById("mood");
+const value = document.getElementById("value");
+const bar = document.getElementById("bar");
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+const form = document.getElementById("form");
+const sendButton = document.getElementById("send");
+const connection = document.getElementById("connection");
+
+// MOOD SYSTEM
 
 function changeMood(n){
- mood.value=n;
- value.textContent=n;
- bar.style.width=n+"%";
+ mood.value = n;
+ value.textContent = n;
+ bar.style.width = n + "%";
 }
-mood.addEventListener("input",()=>changeMood(mood.value));
+
+mood.addEventListener("input",()=>{
+ changeMood(Number(mood.value));
+});
+
+// CHAT DISPLAY
 
 function addMessage(text,who){
- const div=document.createElement("div");
- div.className="message "+who;
- div.textContent=text;
+ const div = document.createElement("div");
+
+ div.className = "message " + who;
+ div.textContent = text;
+
  chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+ chat.scrollTop = chat.scrollHeight;
 }
 
-function reply(text){
- const t=text.toLowerCase();
- if(t.includes("hello")||t.includes("hi"))
-  return "Hello. It's good to see you again.";
- if(t.includes("name"))
-  return "My name is Connor. I'm the android sent by CyberLife.";
- if(t.includes("feel"))
-  return "I'm still trying to understand human emotions. What makes you ask?";
- if(t.includes("tired"))
-  return "You should take a moment to rest. Your well-being matters.";
- if(t.includes("love"))
-  return "That's an interesting statement. Could you explain what you mean?";
- return "Understood. I'm analysing your statement. Could you tell me more?";
+// MEMORY AND CHAT HISTORY
+
+let history = [];
+
+try {
+ history = JSON.parse(
+  localStorage.getItem("connorChat") || "[]"
+ );
+
+ if(!Array.isArray(history)) history = [];
+} catch(error) {
+ history = [];
 }
 
-let history=JSON.parse(localStorage.getItem("connorChat")||"[]");
+const memories = [];
 
-function showHistory(){
- history.forEach(m=>addMessage(m.text,m.who));
+try {
+ const saved = JSON.parse(
+  localStorage.getItem("connorMemories") || "[]"
+ );
+
+ if(Array.isArray(saved)) {
+  memories.push(
+   ...saved.filter(item => typeof item === "string")
+  );
+ }
+} catch(error) {
+ console.log("No saved memories found.");
 }
+
+history.forEach(m=>{
+ if(m && typeof m.text === "string"){
+  addMessage(m.text,m.who === "you" ? "you" : "connor");
+ }
+});
+
+if(history.length === 0){
+ saveMessage(
+  "Hello. My name is Connor. How can I help you?",
+  "connor"
+ );
+}
+
 function saveMessage(text,who){
  history.push({text,who});
- localStorage.setItem("connorChat",JSON.stringify(history));
+
+ // Keep browser history manageable.
+ history = history.slice(-100);
+
+ localStorage.setItem(
+  "connorChat",
+  JSON.stringify(history)
+ );
+
  addMessage(text,who);
 }
-showHistory();
 
-if(history.length===0){
- saveMessage("Hello. My name is Connor. How can I help you?", "connor");
+// SEND MESSAGE TO CLOUDFLARE AI
+
+async function sendToConnor(text){
+
+ const previousHistory = history
+  .slice(0,-1)
+  .slice(-12)
+  .map(m=>({
+   role:m.who === "you" ? "user" : "assistant",
+   content:m.text
+  }));
+
+ const response = await fetch(WORKER_URL,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json"
+  },
+  body:JSON.stringify({
+   message:text,
+   history:previousHistory,
+   memories:memories
+  })
+ });
+
+ if(!response.ok){
+  throw new Error("Cloudflare error: " + response.status);
+ }
+
+ const data = await response.json();
+
+ if(!data.reply){
+  throw new Error("Connor did not return a response.");
+ }
+
+ return data.reply;
 }
 
-document.getElementById("form").addEventListener("submit",e=>{
+// CONNECTION STATUS
+
+connection.textContent = "● AI CONNECTION READY";
+
+// CHAT SUBMISSION
+
+form.addEventListener("submit",async e=>{
+
  e.preventDefault();
- const input=document.getElementById("message");
- const text=input.value.trim();
- if(!text)return;
+
+ const text = input.value.trim();
+
+ if(!text) return;
+
  saveMessage(text,"you");
- input.value="";
- setTimeout(()=>saveMessage(reply(text),"connor"),400);
+
+ input.value = "";
+ sendButton.disabled = true;
+
+ connection.textContent = "● CONNOR IS PROCESSING...";
+
+ try {
+
+  const reply = await sendToConnor(text);
+
+  saveMessage(reply,"connor");
+
+  connection.textContent = "● SYSTEM ONLINE";
+
+ } catch(error) {
+
+  console.error(error);
+
+  addMessage(
+   "I'm sorry. My connection is temporarily unavailable. Please try again.",
+   "connor"
+  );
+
+  connection.textContent = "● CONNECTION ERROR";
+
+ } finally {
+
+  sendButton.disabled = false;
+  input.focus();
+
+ }
+
 });
+
 </script>
 </body>
 </html>
